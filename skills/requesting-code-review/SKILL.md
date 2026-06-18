@@ -5,14 +5,18 @@ description: Use when completing tasks, implementing major features, or before m
 
 # Requesting Code Review
 
-Dispatch a code reviewer subagent to catch issues before they cascade. The reviewer gets precisely crafted context for evaluation — never your session's history. This keeps the reviewer focused on the work product, not your thought process, and preserves your own context for continued work.
+Dispatch a code reviewer subagent for an independent whole-branch review. The
+reviewer gets precisely crafted context for evaluation — never your session's
+history. This keeps the reviewer focused on the work product, not your thought
+process, and preserves your own context for continued work.
 
-**Core principle:** Review early, review often.
+**Core principle:** Review once at the right boundary: after implementation and
+verification, before PR.
 
 ## When to Request Review
 
 **Mandatory:**
-- After each task in subagent-driven development
+- After completing an inline plan execution
 - After completing major feature
 - Before merge to main
 
@@ -25,7 +29,7 @@ Dispatch a code reviewer subagent to catch issues before they cascade. The revie
 
 **1. Get git SHAs:**
 ```bash
-BASE_SHA=$(git rev-parse HEAD~1)  # or origin/main
+BASE_SHA=$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main)
 HEAD_SHA=$(git rev-parse HEAD)
 ```
 
@@ -48,16 +52,16 @@ Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md
 ## Example
 
 ```
-[Just completed Task 2: Add verification function]
+[Just completed inline execution of a plan]
 
-You: Let me request code review before proceeding.
+You: Let me request the final whole-branch code review.
 
-BASE_SHA=$(git log --oneline | grep "Task 1" | head -1 | awk '{print $1}')
+BASE_SHA=$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main)
 HEAD_SHA=$(git rev-parse HEAD)
 
 [Dispatch code reviewer subagent]
-  DESCRIPTION: Added verifyIndex() and repairIndex() with 4 issue types
-  PLAN_OR_REQUIREMENTS: Task 2 from docs/superpowers/plans/deployment-plan.md
+  DESCRIPTION: Implemented docs/superpowers/plans/deployment-plan.md
+  PLAN_OR_REQUIREMENTS: docs/superpowers/plans/deployment-plan.md
   BASE_SHA: a7981ec
   HEAD_SHA: 3df7661
 
@@ -69,19 +73,19 @@ HEAD_SHA=$(git rev-parse HEAD)
   Assessment: Ready to proceed
 
 You: [Fix progress indicators]
-[Continue to Task 3]
+[Re-run verification, request follow-up review if the fix was meaningful, then create PR]
 ```
 
 ## Integration with Workflows
 
-**Subagent-Driven Development:**
-- Review after EACH task
-- Catch issues before they compound
-- Fix before moving to next task
+**Inline Plan Execution:**
+- Review once after all tasks and verification complete
+- Fix Critical and Important findings before PR
+- Re-run verification after fixes
 
 **Executing Plans:**
-- Review after each task or at natural checkpoints
-- Get feedback, apply, continue
+- Review at the end or at natural checkpoints for unusually risky work
+- Get feedback, apply, verify, continue
 
 **Ad-Hoc Development:**
 - Review before merge
