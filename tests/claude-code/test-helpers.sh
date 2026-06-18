@@ -8,9 +8,10 @@ run_claude() {
     local timeout="${2:-60}"
     local allowed_tools="${3:-}"
     local output_file=$(mktemp)
+    local plugin_dir="${PLUGIN_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 
     # Build command as an argv array so timeout wraps claude directly.
-    local cmd=(claude -p "$prompt")
+    local cmd=(claude -p "$prompt" --plugin-dir "$plugin_dir")
     if [ -n "$allowed_tools" ]; then
         cmd+=(--allowed-tools="$allowed_tools")
     fi

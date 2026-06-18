@@ -25,7 +25,7 @@
   "interface": {
     "displayName": "Superpowers",
     "shortDescription": "Planning, TDD, debugging, and delivery workflows for coding agents",
-    "longDescription": "Use Superpowers to guide agent work through brainstorming, implementation planning, test-driven development, systematic debugging, parallel execution, code review, and finish-the-branch workflows.",
+    "longDescription": "Use Superpowers to guide agent work through brainstorming, implementation planning, inline plan execution, test-driven development, systematic debugging, final code review, and pull-request workflows.",
     "developerName": "Jesse Vincent",
     "category": "Coding",
     "capabilities": [
